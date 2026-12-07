@@ -1,0 +1,35 @@
+name: libjs-windows
+
+on:
+  push:
+
+jobs:
+  libjs:
+    runs-on: windows-latest
+    env:
+      LADYBIRD_REF: 480fdb1da07946a6230a089aed32876638e657b0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: LadybirdBrowser/ladybird
+          ref: ${{ env.LADYBIRD_REF }}
+          path: ladybird
+      - name: Install LLVM and Ninja
+        run: choco install llvm ninja -y --no-progress
+      - name: Configure LibJS
+        shell: bash
+        run: |
+          cmake -S ladybird -B ladybird-build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl \
+            -DENABLE_GUI_TARGETS=OFF
+      - name: Build js
+        run: cmake --build ladybird-build --target js --parallel
+      - name: Run smoke script
+        shell: bash
+        run: |
+          js_bin=$(find ladybird-build -type f \( -name js.exe -o -name js \) | head -1)
+          echo "js=$js_bin"
+          "$js_bin" tests/libjs/smoke.js | tee smoke.out
+          grep -q SOUNDBIRD_LIBJS_OK smoke.out
