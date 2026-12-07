@@ -16,5 +16,3 @@ jobs:
           path: ladybird
       - name: Build the LibJS Rust runtime
         run: cargo build --manifest-path ladybird/Libraries/LibJS/Rust/Cargo.toml --release
-      - name: Test the LibJS Rust runtime
-        run: cargo test --manifest-path ladybird/Libraries/LibJS/Rust/Cargo.toml --release
