@@ -6,13 +6,29 @@ on:
 jobs:
   libjs:
     runs-on: windows-latest
+    timeout-minutes: 330
     env:
       LADYBIRD_REF: 480fdb1da07946a6230a089aed32876638e657b0
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: LadybirdBrowser/ladybird
           ref: ${{ env.LADYBIRD_REF }}
           path: ladybird
-      - name: Build the LibJS Rust runtime
-        run: cargo build --manifest-path ladybird/Libraries/LibJS/Rust/Cargo.toml --release
+      - name: Install LLVM, Ninja and pkg-config
+        run: choco install llvm ninja pkgconfiglite -y --no-progress
+      - name: Configure LibJS with the vcpkg manifest
+        shell: bash
+        run: |
+          vcpkg_root=$(cygpath -m "$VCPKG_INSTALLATION_ROOT")
+          cmake -S ladybird -B ladybird-build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl \
+            -DENABLE_GUI_TARGETS=OFF \
+            -DCMAKE_TOOLCHAIN_FILE="$vcpkg_root/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_MANIFEST_DIR="$(cygpath -m "$PWD/vcpkg")" \
+            -DVCPKG_MANIFEST_INSTALL=ON \
+            -DVCPKG_INSTALLED_DIR="$(cygpath -m "$PWD/vcpkg_installed")"
+      - name: Build the js target
+        run: cmake --build ladybird-build --target js --parallel
