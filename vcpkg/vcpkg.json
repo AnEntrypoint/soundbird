@@ -3,6 +3,9 @@
   "version-string": "0.0.1",
   "builtin-baseline": "944dee83774536dd280cf459f41989584b9ef86a",
   "dependencies": [
+    {
+      "name": "angle"
+    },
     "brotli",
     {
       "name": "cpptrace"
@@ -79,6 +82,16 @@
     },
     "simdjson",
     "simdutf",
+    {
+      "name": "skia",
+      "default-features": false,
+      "features": [
+        "freetype",
+        "harfbuzz",
+        "icu",
+        "direct3d"
+      ]
+    },
     "sqlite3",
     {
       "name": "tiff",
