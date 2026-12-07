@@ -3162,13 +3162,14 @@ impl<P: ClapPlugin> Wrapper<P> {
             return false;
         }
 
-        let mut read_buffer: Vec<u8> = vec![0; length as usize];
-        if !read_stream(&*stream, read_buffer.as_mut_slice()) {
+        let mut read_buffer: Vec<u8> = Vec::with_capacity(length as usize);
+        if !read_stream(&*stream, read_buffer.spare_capacity_mut()) {
             nih_debug_assert_failure!(
                 "Error or end of stream while reading the state buffer from the stream."
             );
             return false;
         }
+        read_buffer.set_len(length as usize);
 
         match state::deserialize_json(&read_buffer) {
             Some(mut state) => {
