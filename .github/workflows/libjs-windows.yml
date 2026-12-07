@@ -29,6 +29,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$vcpkg_root/scripts/buildsystems/vcpkg.cmake" \
             -DVCPKG_MANIFEST_DIR="$(cygpath -m "$PWD/vcpkg")" \
             -DVCPKG_MANIFEST_INSTALL=ON \
+            -DVCPKG_OVERLAY_TRIPLETS="$(cygpath -m "$PWD/ladybird/Meta/CMake/vcpkg/base-triplets")" \
             -DVCPKG_INSTALLED_DIR="$(cygpath -m "$PWD/vcpkg_installed")"
       - name: Build the js target
         run: cmake --build ladybird-build --target js --parallel
