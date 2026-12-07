@@ -3,6 +3,25 @@
   "version-string": "0.0.1",
   "builtin-baseline": "944dee83774536dd280cf459f41989584b9ef86a",
   "dependencies": [
+    "brotli",
+    {
+      "name": "cpptrace"
+    },
+    {
+      "name": "curl",
+      "default-features": false,
+      "features": [
+        "brotli",
+        "http2",
+        "http3",
+        "openssl",
+        "websockets",
+        "zstd"
+      ]
+    },
+    {
+      "name": "dirent"
+    },
     "fast-float",
     {
       "name": "ffmpeg",
@@ -24,13 +43,18 @@
         "icu"
       ]
     },
+    "icu",
     {
       "name": "libavif",
       "features": [
         "dav1d"
       ]
     },
+    {
+      "name": "libdwarf"
+    },
     "libjpeg-turbo",
+    "libpsl",
     {
       "name": "libwebp",
       "features": [
@@ -39,17 +63,32 @@
         "simd"
       ]
     },
+    "libyuv",
+    "llvm-libc",
     {
       "name": "mimalloc",
       "features": [
         "secure"
       ]
     },
-    "llvm-libc",
+    "openssl",
+    "pdfjs",
+    {
+      "name": "sdl3",
+      "default-features": false
+    },
+    "simdjson",
     "simdutf",
+    "sqlite3",
+    {
+      "name": "tiff",
+      "features": [
+        "zstd"
+      ]
+    },
     "wuffs",
-    "zmij",
-    "cpptrace"
+    "zlib",
+    "zmij"
   ],
   "overrides": [
     {
