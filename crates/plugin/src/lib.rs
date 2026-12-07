@@ -67,8 +67,9 @@ impl Plugin for Soundbird {
         _context: &mut impl ProcessContext<Self>,
     ) -> ProcessStatus {
         for channel_samples in buffer.iter_samples() {
+            let gain = self.params.gain.smoothed.next();
             for sample in channel_samples {
-                *sample = 0.0;
+                *sample = 0.0 * gain;
             }
         }
         ProcessStatus::Normal
