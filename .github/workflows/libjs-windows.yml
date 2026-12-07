@@ -17,7 +17,7 @@ jobs:
           ref: ${{ env.LADYBIRD_REF }}
           path: ladybird
       - name: Install LLVM, Ninja and pkg-config
-        run: choco install llvm ninja pkgconfiglite -y --no-progress
+        run: choco install llvm --version=22.1.8 -y --no-progress && choco install ninja pkgconfiglite -y --no-progress
       - name: Configure LibJS with the vcpkg manifest
         shell: bash
         run: |
